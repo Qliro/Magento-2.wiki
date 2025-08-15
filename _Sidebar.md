@@ -11,3 +11,6 @@
 * [Plugins](https://github.com/Qliro/Magento-2/wiki/Plugins)
 * [Logs](https://github.com/Qliro/Magento-2/wiki/Logs)
 * [Adding customizations](https://github.com/Qliro/Magento-2/wiki/Adding-customizations)
+
+## Troubleshooting
+* [Contact support](https://github.com/Qliro/Magento-2/wiki/Contact-support)
