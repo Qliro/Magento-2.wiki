@@ -11,6 +11,7 @@ Qliro One for Magento 2 is an extension that integrates the Qliro One payment an
 In progress. Will be added shortly
 
 ## Customization and tech details 
+The Qliro One Magento 2 module can be extended or integrated with other systems through its database structure, events, and plugins. It also offers logging mechanisms to aid in monitoring and troubleshooting. The sections below link to detailed documentation for each area:
 * [Database tables](https://github.com/Qliro/Magento-2/wiki/Database-tables)
 * [Events](https://github.com/Qliro/Magento-2/wiki/Events)
 * [Plugins](https://github.com/Qliro/Magento-2/wiki/Plugins)
