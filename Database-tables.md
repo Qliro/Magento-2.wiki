@@ -1,0 +1,6 @@
+Qliro module adds several DB tables which is used in the module: 
+* `qliroone_link` – Stores the connection between a Magento quote and its corresponding Qliro One order. This table also includes additional details such as the current order status and the most recent comment received for that order.
+* `qliroone_log` – A detailed activity log of all actions performed by the Qliro One module. Each log entry is linked to a specific Qliro One reference ID for traceability.
+* `qliroone_om_status` – Keeps a full history of all status notifications received from Qliro One, along with extra status updates generated within the module.
+* `qliroone_order_lock` – Used as a semaphore (lock) table to control concurrency during certain events and processes, preventing conflicting operations from running at the same time.
+* `qliroone_recurring_info` - Used for recuring orders functionality and contains the information regarding original order id, subscription frequency, payment method, next order date, cancelation date, etc
