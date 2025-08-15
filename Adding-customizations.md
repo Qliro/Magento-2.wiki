@@ -24,7 +24,7 @@ Adjust frontend rendering using layout XML updates and UI component customizatio
 **Reference:** [Magento DevDocs – Layout XML](https://developer.adobe.com/commerce/frontend-core/guide/layouts/)  
 **Reference:** [Magento DevDocs – UI Components](https://developer.adobe.com/commerce/frontend-core/ui-components/)
 
-### 5. **Configuration (etc/adminhtml/system.xml)**
+### 5. **Configuration (`etc/adminhtml/system.xml`)**
 Add or modify configuration options using Magento’s configuration XML files.  
 **Reference:** [Magento DevDocs – Configuration](https://developer.adobe.com/commerce/php/development/components/configuration/)
 
