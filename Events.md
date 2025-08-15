@@ -114,3 +114,6 @@ reference of the container to `null`.
 - `checkout_observer` — instance of `\Magento\Framework\Event\Observer`
 
 **Notes:** Determinates if default checkout can be entered by URL or redirected to `redirect_url`
+
+***
+Use https://developer.adobe.com/commerce/php/development/components/events-and-observers/ for customization 
