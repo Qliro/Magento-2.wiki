@@ -67,3 +67,56 @@ FROM qliroone_log
 WHERE reference = :reference_id
 ORDER BY date DESC;
 ```
+## Part B — File Logs (`var/log`)
+
+Log files:
+* `var/log/qliroone.log`
+General Qliro One activity log. Contains informational messages, debug details, and normal process flow records such as API requests/responses, status updates, and configuration checks.
+* `var/log/qliroone_error.log`
+Error-level log. Records issues, failed API calls, exceptions, and any abnormal conditions encountered by the module.
+> [!NOTE]  
+> Both logs are plain text and append-only. They follow Magento’s logging level conventions and can be rotated by OS-level tools (e.g., logrotate).
+
+### Viewing logs
+Tail logs live (during testing):
+```console
+# Live activity log
+tail -f var/log/qliroone.log
+
+# Live error log
+tail -f var/log/qliroone_error.log
+
+# All together
+tail -f var/log/qliroone_error.log var/log/qliroone.log
+```
+
+View last N lines:
+```console
+tail -n 200 var/log/qliroone.log
+tail -n 200 var/log/qliroone_error.log
+```
+
+### Searching logs
+
+Find a Qliro reference or order ID:
+```console
+grep -i "Q-REF-12345" var/log/qliroone.log
+grep -i "Q-REF-12345" var/log/qliroone_error.log
+```
+
+Search across rotated and compressed logs:
+```console
+zgrep -i "Q-REF-12345" var/log/qliroone.log* 2>/dev/null
+zgrep -i "Q-REF-12345" var/log/qliroone_error.log* 2>/dev/null
+```
+### When to use each log
+* `qliroone.log` — Use for general debugging, verifying Qliro One flows, and tracing events across a transaction. Helpful when confirming the order of operations or seeing raw API payloads.
+* `qliroone_error.log` — Use when investigating failures (payment not captured, status mismatch, communication issues). Focused on entries that require attention.
+
+## Tips
+* In Developer mode, both logs may contain more verbose detail. In Production mode, verbosity depends on the configured log level.
+* To correlate file logs with database logs (qliroone_log table), match on Qliro reference ID and timestamp.
+* Regularly review and rotate these files to prevent them from growing excessively.
+
+> [!IMPORTANT]  
+> Don't forget about magneto logs (system, exception). If you see the error in qliro - it doesn't mean that the error is in qliro module. Very often, some 3-rd party module can affect the flow. Investigate other magento logs within the same timeline to get extra information. 
