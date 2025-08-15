@@ -9,3 +9,4 @@
 * [Database tables](https://github.com/Qliro/Magento-2/wiki/Database-tables)
 * [Events](https://github.com/Qliro/Magento-2/wiki/Events)
 * [Plugins](https://github.com/Qliro/Magento-2/wiki/Plugins)
+* [Logs](https://github.com/Qliro/Magento-2/wiki/Logs)
