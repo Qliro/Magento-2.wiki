@@ -38,3 +38,10 @@ Add or modify configuration options using Magento’s configuration XML files.
 > **Official Magento Coding Standards:**  
 > - [Magento DevDocs – Coding Standards](https://developer.adobe.com/commerce/php/coding-standards/)
 > - [Magento DevDocs – Extension Best Practices](https://developer.adobe.com/commerce/php/development/build/extensibility-best-practices/)
+
+> [!NOTE]
+> **Useful Qliro One Links:**
+> - **Qliro One Magento 2 GitHub Repository** – [https://github.com/Qliro/Magento-2](https://github.com/Qliro/Magento-2)  
+> - **Qliro Checkout Documentation** – [https://developers.qliro.com/docs/qliro-checkout](https://developers.qliro.com/docs/qliro-checkout)  
+> - **Qliro API Documentation** – [https://developers.qliro.com/docs/api](https://developers.qliro.com/docs/api)  
+> - **Qliro on-site material** - [https://developers.qliro.com/docs/on-site-material](https://developers.qliro.com/docs/on-site-material)
