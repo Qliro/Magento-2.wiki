@@ -12,6 +12,7 @@ In progress. Will be added shortly
 
 ## Customization and tech details 
 * [Database tables](https://github.com/Qliro/Magento-2/wiki/Database-tables)
+* [Events](https://github.com/Qliro/Magento-2/wiki/Events)
 
 ## Troubleshooting
 In progress. Will be added shortly
