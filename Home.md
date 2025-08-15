@@ -17,6 +17,7 @@ The Qliro One Magento 2 module can be extended or integrated with other systems 
 * [Events](https://github.com/Qliro/Magento-2/wiki/Events)
 * [Plugins](https://github.com/Qliro/Magento-2/wiki/Plugins)
 * [Logs](https://github.com/Qliro/Magento-2/wiki/Logs)
+* [Adding customizations](https://github.com/Qliro/Magento-2/wiki/Adding-customizations)
 
 ## Troubleshooting
 In progress. Will be added shortly
