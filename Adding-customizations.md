@@ -29,7 +29,7 @@ Add or modify configuration options using Magento’s configuration XML files.
 **Reference:** [Magento DevDocs – Configuration](https://developer.adobe.com/commerce/php/development/components/configuration/)
 
 > [!WARNING] 
->## What to Avoid
+> **What to Avoid**
 >- Editing files directly in `vendor/qliro/module-qliroone` (changes will be lost on update).
 >- Placing third-party modules in `app/code` unless absolutely necessary (Composer-managed installs are recommended).
 >- Hardcoding logic instead of leveraging Magento’s extensibility mechanisms.
