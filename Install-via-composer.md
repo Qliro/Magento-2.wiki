@@ -39,3 +39,13 @@ composer.json
 composer.lock
 app/etc/config.php
 ```
+
+> [!CAUTION]
+> The Qliro One module for Magento 2 should be installed, updated, or removed using Composer. This ensures that dependencies are managed correctly and that the module is integrated seamlessly into your Magento environment.
+> Installing the Qliro One module directly into `app/code` is **not recommended**.  
+> **Reasons:**
+> - **No automatic updates** – Code in `app/code` must be manually replaced or patched, which increases maintenance effort and the risk of outdated code.
+> - **No dependency management** – Composer ensures that the correct versions of required libraries are installed; `app/code` bypasses this check.
+> - **Risk of inconsistency** – Overwriting files manually can lead to mismatches between environments (dev/staging/production).
+> - **Harder to roll back** – Composer allows easy reversion to a previous version; `app/code` does not.
+> - **Best practice** – Magento recommends keeping third-party modules in `vendor/` (managed by Composer) for better deployment and CI/CD compatibility.
