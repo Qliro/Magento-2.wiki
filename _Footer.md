@@ -1,0 +1,1 @@
+The [Qliro One module for Adobe Commerce/Magento](https://github.com/Qliro/Magento-2/) developed and maintained by [NewAmsterdam](https://newamsterdam.se/)
