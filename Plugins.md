@@ -1,0 +1,1 @@
+Obviously, no special plugin entry points are provided for the original module, but developers can use standard Magento 2 plugin mechanism to plug into any public method in any class instantiated using DI, as specified in https://developer.adobe.com/commerce/php/development/components/plugins/
