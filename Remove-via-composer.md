@@ -28,6 +28,30 @@ DROP TABLE IF EXISTS qliroone_om_status;
 DROP TABLE IF EXISTS qliroone_order_lock;
 DROP TABLE IF EXISTS qliroone_recurring_info;
 ```
+The Qliro module adds columns to the existing magento tables. Drop them: 
+```sql
+ALTER TABLE sales_order DROP COLUMN  recurring_parent_id;
+ALTER TABLE sales_order DROP COLUMN  qliroone_fee;
+ALTER TABLE sales_order DROP COLUMN  qliroone_fee_refunded;
+ALTER TABLE sales_order DROP COLUMN  base_qliroone_fee_refunded;
+ALTER TABLE sales_order DROP COLUMN  qliroone_fee_invoiced;
+ALTER TABLE sales_order DROP COLUMN  base_qliroone_fee_invoiced;
+ALTER TABLE sales_order DROP COLUMN  qliroone_fee_tax;
+ALTER TABLE sales_order DROP COLUMN  base_qliroone_fee_tax;
+ALTER TABLE quote_address DROP COLUMN  qliroone_fee;
+ALTER TABLE quote_address DROP COLUMN  base_qliroone_fee;
+ALTER TABLE quote_address DROP COLUMN  qliroone_fee_tax;
+ALTER TABLE quote_address DROP COLUMN  base_qliroone_fee_tax;
+ALTER TABLE sales_invoice DROP COLUMN  qliroone_fee;
+ALTER TABLE sales_invoice DROP COLUMN  base_qliroone_fee;
+ALTER TABLE sales_invoice DROP COLUMN  qliroone_fee_tax;
+ALTER TABLE sales_invoice DROP COLUMN  base_qliroone_fee_tax;
+ALTER TABLE sales_creditmemo DROP COLUMN  qliroone_fee;
+ALTER TABLE sales_creditmemo DROP COLUMN  base_qliroone_fee;
+ALTER TABLE sales_creditmemo DROP COLUMN  qliroone_fee_tax;
+ALTER TABLE sales_creditmemo DROP COLUMN  base_qliroone_fee_tax;
+```
+
 Clean configuration values that were stored under the module’s paths (safe approach: remove any config keys that contain `qliroone`):
 ```sql
 DELETE FROM core_config_data WHERE path LIKE '%qliroone%' or path like '%qlirounifaun%' or path like '%qliroingrid%';
