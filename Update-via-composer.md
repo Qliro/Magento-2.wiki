@@ -19,7 +19,7 @@ From your Magento root directory, run:
 ```
  qliro/module-qliroone
 ```
-### 4. Run magento deploy scripts
+### 4. Run Magento setup steps
 From your Magento root directory, run:
 ```
 php bin/magento setup:upgrade
