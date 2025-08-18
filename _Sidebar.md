@@ -18,4 +18,5 @@
 * [Adding customizations](https://github.com/Qliro/Magento-2/wiki/Adding-customizations)
 
 ## Troubleshooting
+* [Troubleshooting guide](https://github.com/Qliro/Magento-2/wiki/Troubleshooting-guide)
 * [Contact support](https://github.com/Qliro/Magento-2/wiki/Contact-support)
