@@ -4,6 +4,7 @@ Qliro One for Magento 2 is an extension that integrates the Qliro One payment an
 
 ## Installation & Update
 The Qliro One module for Magento 2 can be installed, updated, or removed using Composer. This approach ensures that dependencies are managed correctly and that the module is integrated seamlessly into your Magento environment according to the best practices. The sections below link to detailed instructions for each action:
+* [Requirements](https://github.com/Qliro/Magento-2/wiki/Requirements)
 * [Install via composer](https://github.com/Qliro/Magento-2/wiki/Install-via-composer) - Step-by-step guide for adding the Qliro One module to your Magento store using Composer, including enabling the module and running setup commands.
 * [Update via composer](https://github.com/Qliro/Magento-2/wiki/Update-via-composer) - Instructions for upgrading the module to the latest version, ensuring you receive new features, improvements, and security fixes.
 * [Remove via composer](https://github.com/Qliro/Magento-2/wiki/Remove-via-composer) - Process for completely removing the module and its dependencies from your Magento store using Composer commands.
