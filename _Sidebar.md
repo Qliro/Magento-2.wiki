@@ -8,6 +8,7 @@
 
 ## Configuration
 * [Module configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration)
+* [Getting started](https://github.com/Qliro/Magento-2/wiki/Getting-started)
 
 ## Customization and tech details 
 * [Database tables](https://github.com/Qliro/Magento-2/wiki/Database-tables)
