@@ -121,7 +121,7 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 
 Additional configuration related to shipping (delivery) methods is located in Stores → Settings → Configuration → Sales → Delivery Methods. It contains standard Magento shipping method configuration
 
-## Qliro One Nshift Shipping
+### Qliro One Nshift Shipping
 
 - **Enabled** - When enabled, appears as shipping method on checkout. Options: Yes / No
 - **Title** - The name that is used for this shipping method during checkout. The default value is "Qliro One Unifaun Shipping".
@@ -134,7 +134,7 @@ Additional configuration related to shipping (delivery) methods is located in St
 - **Ship to Specific Countries** - Identifies each country where customers can use the shipping method.
 - **Show Method in Frontend** - Determines if the shipping method appears as an option during checkout if the method does not apply to the purchase. Options: Yes / No
 
-## Qliro One Ingrid Shipping
+### Qliro One Ingrid Shipping
 - **Enabled** - When enabled, appears as shipping method on checkout. Options: Yes / No
 - **Title** - The name that is used for this shipping method during checkout. The default value is "Qliro One Ingrid Shipping".
 - **Method Name** - A name that describes the method of calculation that is used to produce a shipping estimate. The method name appears next to the calculated estimated rate in the shopping cart. The default value is "Qliro One Ingrid Shipping".
@@ -145,3 +145,12 @@ Additional configuration related to shipping (delivery) methods is located in St
 - **Ship to Applicable Countries** - Identifies the countries where you offer delivery method. "All Allowed Countries" - Customers from any country specified in the store configuration can use Flat Rate shipping. "Specific Countries" - Customers from only specific countries can use the shipping method.
 - **Ship to Specific Countries** - Identifies each country where customers can use the shipping method.
 - **Show Method in Frontend** - Determines if the shipping method appears as an option during checkout if the method does not apply to the purchase. Options: Yes / No
+
+### 3. Tax configuration 
+
+Since, Qliro One module introduces new total line "Payment Fee", magento needs to know how to show it and admin should have the possibility to configure it. Located in Stores → Settings → Configuration → Sales → Tax 
+
+- **Tax Class for Payment Fee** - Set to the appropriate class. Located in "Tax classes group".
+- **Payment Fee** - This sets whether payment fees entered in Magento Admin include tax. Located in "Calculation Settings" group.
+- **Display Payment Fee Prices** - Select "Excluding Tax", "Including Tax", or "Including and Excluding Tax". Located in "Shopping Cart Display Settings" group.
+- **Display Payment Fee Prices** - Select "Excluding Tax", "Including Tax", or "Including and Excluding Tax". Located in "Orders, Invoices, Credit Memos Display Settings.
