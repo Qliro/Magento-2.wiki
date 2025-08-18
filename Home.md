@@ -10,17 +10,19 @@ The Qliro One module for Magento 2 can be installed, updated, or removed using C
 * [Remove via composer](https://github.com/Qliro/Magento-2/wiki/Remove-via-composer) - Process for completely removing the module and its dependencies from your Magento store using Composer commands.
 
 ## Configuration
-* [Module configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration)
-* [Getting started](https://github.com/Qliro/Magento-2/wiki/Getting-started)
+This section provides an overview of the essential setup options you'll need to get the module up and running
+* [Module configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration) - Learn how to adjust the module settings to match your store requirements
+* [Getting started](https://github.com/Qliro/Magento-2/wiki/Getting-started) - A step-by-step guide to help you quickly enable and use the module
 
 ## Customization and tech details 
 The Qliro One Magento 2 module can be extended or integrated with other systems through its database structure, events, and plugins. It also offers logging mechanisms to aid in monitoring and troubleshooting. The sections below link to detailed documentation for each area:
-* [Database tables](https://github.com/Qliro/Magento-2/wiki/Database-tables)
-* [Events](https://github.com/Qliro/Magento-2/wiki/Events)
-* [Plugins](https://github.com/Qliro/Magento-2/wiki/Plugins)
-* [Logs](https://github.com/Qliro/Magento-2/wiki/Logs)
-* [Adding customizations](https://github.com/Qliro/Magento-2/wiki/Adding-customizations)
+* [Database tables](https://github.com/Qliro/Magento-2/wiki/Database-tables) - Overview of the module’s database structure and relationships.
+* [Events](https://github.com/Qliro/Magento-2/wiki/Events) - List of dispatched events and how to observe them.
+* [Plugins](https://github.com/Qliro/Magento-2/wiki/Plugins) - Information on available plugins and extension points.
+* [Logs](https://github.com/Qliro/Magento-2/wiki/Logs) - Details on what the module logs and where to find the log files.
+* [Adding customizations](https://github.com/Qliro/Magento-2/wiki/Adding-customizations) - Guidelines for safely extending or customizing the module’s functionality.
 
 ## Troubleshooting
-* [Troubleshooting guide](https://github.com/Qliro/Magento-2/wiki/Troubleshooting-guide)
-* [Contact support](https://github.com/Qliro/Magento-2/wiki/Contact-support)
+If you run into issues while using the module, this section will help you identify common problems and guide you toward solutions.
+* [Troubleshooting guide](https://github.com/Qliro/Magento-2/wiki/Troubleshooting-guide) - A sttep-by-step instructions to diagnose and resolve frequent issues
+* [Contact support](https://github.com/Qliro/Magento-2/wiki/Contact-support) - How to reach out if you need additional assistance beyond the documentation
