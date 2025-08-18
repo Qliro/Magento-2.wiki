@@ -1,8 +1,9 @@
+## 1. Qliro One Checkout configuration
 As Qliro One Checkout is designed as a custom payment method, most of configuration options are located in the Magento Admin panel under:
 
 **Stores** → **Settings** → **Configuration** → **SALES** → **Payment Methods** → **Qliro One Checkout**
 
-## General Payment Method Settings
+### General Payment Method Settings
 - **Enabled** – Must be set to "Yes" for the specific website to activate Qliro One Checkout.  
 > [!NOTE]
 > Qliro One Checkout replaces the standard Magento One Page Checkout for that website. They cannot be used together unless you enable "Show as payment method" 
@@ -14,7 +15,7 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 > [!WARNING]
 > Enabling is **not recommended**.
 
-## Merchant Configuration Settings (Website-Specific)
+### Merchant Configuration Settings (Website-Specific)
 
 - **API Type** – Choose between **Sandbox** and **Production**.
 - **Merchant API Key** – Merchant's API Key provided by onboardig Qliro 
@@ -22,7 +23,7 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 - **Preset Shipping Address** – If **"Yes"**, uses a fictional shipping address based on the store postal code when creating an order.  
   If **"No"**, the order is created without a shipping address.
 
-## General Module Settings
+### General Module Settings
 
 - **Geo IP** – Enables country detection using the server's GeoIP functionality.  
 > [!NOTE]
@@ -40,7 +41,7 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 - **Show as payment method** - If enabled show native magneto checkout with the possibility to select different payment options (not only Qliro). Qliro option stays available on checkout as well
 ---
 
-## CSS Styling Input Fields (Store-Specific)
+### CSS Styling Input Fields (Store-Specific)
 > [!IMPORTANT]
 > Note that all colors must be HEX values with a leading # character, and all radii should be specified in pixels without "px" afterwards.
 > Only colors with saturation <= 10% are supported. If a color with saturation > 10% is provided, the saturation will be lowered to 10%.
@@ -52,14 +53,14 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 - **Corner Radius** – Corner radius for all frames inside the IFRAME.
 - **Button Corner Radius** – Corner radius for buttons inside the IFRAME.
 
-## Merchant Specific Information
+### Merchant Specific Information
 
 - **Fee Merchant Reference** – Merchant reference for the Qliro One fee (if applicable).
 - **Terms URL** – Valid URL where the customer can find the merchant's terms and conditions. If not specified, will be defaulted to the website base URL. If it is not a proper URL, Qliro One won't be able to create orders.
 - **Integrity Policy URL** – Valid URL where the customer can find the merchant's integrity policy. If it is not omitted or a proper URL, Qliro One won't be able to create orders.
 ---
 
-## Notification Callbacks
+### Notification Callbacks
 
 - **XDebug Session Flag Name for Callback URLs** – Store-specific value for XDEBUG session flag (debugging only).
 - **Redirect Callbacks** – If **"Yes"**, enables substitution of callback base URL for local debugging (via tunneling).
@@ -67,9 +68,7 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 > [!NOTE] 
 > To enable debugging of code that require callbacks it's possible to direct the callbacks to a real, public server. These callbacks should be redirected by running the script `ssh -vN -R11222:localhost:80 $server`. $server is the name of the server that receive the callbacks. This process is terminated with `^C`.
 
----
-
-## Nshift Integration
+### Nshift Integration
 
 > [!IMPORTANT]
 > Requires activation in your Qliro One account.
@@ -90,10 +89,13 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 > The last example means the tag to Nshift is called `cartprice`, the function is Cart Price and we use the `grand_total` attribute of the cart.
 - **Show Shipping Address with Shipping Method Info** - Admin Order view, show shipping address info together with the shipping method info.
 
+> [!WARNING]
+> Don't forget to enable shipping method from Stores → Settings → Configuration → Sales → Delivery Methods → Qliro One Nshift Shipping
+
 > [!NOTE]
 > If the integration is enabled and the cart contains **only virtual products**, Nshift integration is not sent to Qliro, so the customer will **not** be prompted to choose a freight option.
 
-## Ingrid Integration
+### Ingrid Integration
 
 > [!IMPORTANT]
 > Requires activation in your Qliro One account.
@@ -101,13 +103,45 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 - **Enabled** - Enables Ingrid integration
 - **Show Ingrid Shipping Info** - In Admin Order view, show Ingrid shipping info.
 
+> [!WARNING]
+> Don't forget to enable shipping method from Stores → Settings → Configuration → Sales → Delivery Methods → Qliro One Ingrid Shipping
+
 > [!NOTE]
 > If the integration is enabled and the cart contains **only virtual products**, Nshift integration is not sent to Qliro, so the customer will **not** be prompted to choose a freight option.
 
-## Recurring Payments Settings
+### Recurring Payments Settings
 
 - **Enabled** – Enable or disable recurring payments.
 - **Frequency Options** – Configure subscription frequencies available to customers at checkout.
 
-## Debugging
+### Debugging
 - **Download Logs** - the link to download qliro logs 
+
+## 2. Shipping methods configuration 
+
+Additional configuration related to shipping (delivery) methods is located in Stores → Settings → Configuration → Sales → Delivery Methods. It contains standard Magento shipping method configuration
+
+## Qliro One Nshift Shipping
+
+- **Enabled** - When enabled, appears as shipping method on checkout. Options: Yes / No
+- **Title** - The name that is used for this shipping method during checkout. The default value is "Qliro One Unifaun Shipping".
+- **Method Name** - A name that describes the method of calculation that is used to produce a shipping estimate. The method name appears next to the calculated estimated rate in the shopping cart. The default value is "Qliro One Unifaun Shipping".
+- **Price** - Shipping method price. This information will be fetched from nShift service and depends on the selected delivery method in nShift block. However, magneto architecture requires having the value in admin panel. The price from this config will be shown to the user before the user selects the delivery method in nShift block
+- **Calculate Handling Fee** - Determines how the handling fee is calculated, if included. Options: Fixed / Percent. For most of cases, "Fixed should be selected"
+- **Handling Fee** - Enter the amount to be charged for a handling fee, based on the method you have chosen to calculate the amount. 
+- **Displayed Error Message** -  message that appears if a customer chooses Flat Rate, but for some reason the method is not available.
+- **Ship to Applicable Countries** - Identifies the countries where you offer delivery method. "All Allowed Countries" - Customers from any country specified in the store configuration can use Flat Rate shipping. "Specific Countries" - Customers from only specific countries can use the shipping method.
+- **Ship to Specific Countries** - Identifies each country where customers can use the shipping method.
+- **Show Method in Frontend** - Determines if the shipping method appears as an option during checkout if the method does not apply to the purchase. Options: Yes / No
+
+## Qliro One Ingrid Shipping
+- **Enabled** - When enabled, appears as shipping method on checkout. Options: Yes / No
+- **Title** - The name that is used for this shipping method during checkout. The default value is "Qliro One Ingrid Shipping".
+- **Method Name** - A name that describes the method of calculation that is used to produce a shipping estimate. The method name appears next to the calculated estimated rate in the shopping cart. The default value is "Qliro One Ingrid Shipping".
+- **Price** - Shipping method price. This information will be fetched from Ingrid service and depends on the selected delivery method in nShift block. However, magneto architecture requires having the value in admin panel. The price from this config will be shown to the user before the user selects the delivery method in nShift block
+- **Calculate Handling Fee** - Determines how the handling fee is calculated, if included. Options: Fixed / Percent. For most cases, "Fixed should be selected"
+- **Handling Fee** - Enter the amount to be charged for a handling fee, based on the method you have chosen to calculate the amount. 
+- **Displayed Error Message** -  message that appears if a customer chooses Flat Rate, but for some reason the method is not available.
+- **Ship to Applicable Countries** - Identifies the countries where you offer delivery method. "All Allowed Countries" - Customers from any country specified in the store configuration can use Flat Rate shipping. "Specific Countries" - Customers from only specific countries can use the shipping method.
+- **Ship to Specific Countries** - Identifies each country where customers can use the shipping method.
+- **Show Method in Frontend** - Determines if the shipping method appears as an option during checkout if the method does not apply to the purchase. Options: Yes / No
