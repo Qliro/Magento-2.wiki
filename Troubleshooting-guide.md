@@ -106,6 +106,46 @@ bin/magento setup:upgrade && bin/magento setup:di:compile && bin/magento cache:f
 2. Disable the suspect module, re-test Qliro checkout.  
 3. Use plugins (interceptors) and events instead of class rewrites.
 
+## Checkout page is not loaded. `PAYMENT_METHOD_NOT_CONFIGURED` message in logs 
+**Symptoms**
+- Checkout page is not loaded
+- The message in logs: 
+```json
+"response": {
+    "ErrorCode": "PAYMENT_METHOD_NOT_CONFIGURED",
+    "ErrorMessage": "No configured payment methods were found for merchant XXX countryCode 'YY' and currencyCode 'ZZZ' ",
+    "ErrorReference": "aca44130-7ef2-4061-95ac-XXXXXXXX"
+}
+```
+
+**Fix**
+Contact Qliro support to configure payment methods for your merchant account 
+
+## `retired lock for dead process` message in logs
+**Symptoms**
+The message in logs (example): 
+```log
+[2025-06-25T08:25:51.317293+00:00] qliroone_logger.NOTICE: lock: retired lock for dead process 460 {"pid":"460","reference":"test12","tags":"","process_id":404} []
+```
+**Fix**
+This is typically caused by server-level constraints such as:
+- Unexpected PHP-FPM process termination
+- OS-level process killing (e.g., OOM Killer or SIGKILL)
+- Server restart during execution
+
+Check your server health and do the actions to approve it
+
+** ` "regionId" is required` in logs
+**Symptoms**
+The message in logs (example): 
+```log
+Please check the shipping address information. "regionId" is required. Enter and try again
+```
+
+**Fix**
+[Getting started] instruction is not fully done. 
+Go to the admin panel > stores > configuration > general > general > state options. Make sure that the countries which will be used in Qliro One are deselected from "State is Required for" config
+
 > [!IMPORTANT]
 > **Still stuck?**
 > - Double-check API Type, credentials, SSL, public reachability, [configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration)
