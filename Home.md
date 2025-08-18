@@ -11,6 +11,7 @@ The Qliro One module for Magento 2 can be installed, updated, or removed using C
 
 ## Configuration
 * [Module configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration)
+* [Getting started](https://github.com/Qliro/Magento-2/wiki/Getting-started)
 
 ## Customization and tech details 
 The Qliro One Magento 2 module can be extended or integrated with other systems through its database structure, events, and plugins. It also offers logging mechanisms to aid in monitoring and troubleshooting. The sections below link to detailed documentation for each area:
