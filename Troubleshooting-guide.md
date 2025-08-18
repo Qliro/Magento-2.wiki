@@ -122,12 +122,16 @@ bin/magento setup:upgrade && bin/magento setup:di:compile && bin/magento cache:f
 Contact Qliro support to configure payment methods for your merchant account 
 
 ## `retired lock for dead process` message in logs
+
 **Symptoms**
+
 The message in logs (example): 
 ```log
 [2025-06-25T08:25:51.317293+00:00] qliroone_logger.NOTICE: lock: retired lock for dead process 460 {"pid":"460","reference":"test12","tags":"","process_id":404} []
 ```
+
 **Fix**
+
 This is typically caused by server-level constraints such as:
 - Unexpected PHP-FPM process termination
 - OS-level process killing (e.g., OOM Killer or SIGKILL)
@@ -135,7 +139,8 @@ This is typically caused by server-level constraints such as:
 
 Check your server health and do the actions to approve it
 
-** ` "regionId" is required` in logs
+## `"regionId" is required` message in logs
+
 **Symptoms**
 The message in logs (example): 
 ```log
@@ -143,7 +148,8 @@ Please check the shipping address information. "regionId" is required. Enter and
 ```
 
 **Fix**
-[Getting started] instruction is not fully done. 
+
+[Getting started](https://github.com/Qliro/Magento-2/wiki/Getting-started) instruction is not fully done. 
 Go to the admin panel > stores > configuration > general > general > state options. Make sure that the countries which will be used in Qliro One are deselected from "State is Required for" config
 
 > [!IMPORTANT]
