@@ -152,6 +152,23 @@ Please check the shipping address information. "regionId" is required. Enter and
 [Getting started](https://github.com/Qliro/Magento-2/wiki/Getting-started) instruction is not fully done. 
 Go to the admin panel > stores > configuration > general > general > state options. Make sure that the countries which will be used in Qliro One are deselected from "State is Required for" config
 
+## Wrong country & shipping methods displayed at checkout
+
+**Symptoms**
+- Checkout shows shipping methods or tax rate for the wrong location
+- Storefront keeps switching shipping methods unexpectedly during checkout
+- Logs indicate frequent country updates triggered by checkout or third-party modules
+
+**Fix**
+
+Having the wrong **Default Country** at the website/store scope can cause the Qliro module to repeatedly override the location, leading to incorrect tax and shipping methods.
+
+Set the correct default country for the affected scope:
+- Go to **Stores → Configuration → Sales → Tax → Default Tax Destination Calculation**
+- Switch **Scope** to the correct website/store
+- Set **Default Country** to the intended country for that store
+- Check any third-party modules that might override the default country during checkout and disable or align their settings
+
 > [!IMPORTANT]
 > **Still stuck?**
 > - Double-check API Type, credentials, SSL, public reachability, [configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration)
