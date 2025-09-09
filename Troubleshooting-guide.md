@@ -169,6 +169,21 @@ Set the correct default country for the affected scope:
 - Set **Default Country** to the intended country for that store
 - Check any third-party modules that might override the default country during checkout and disable or align their settings
 
+## `Invalid City. Please use A-Z, a-z, 0-9, -` in logs
+
+**Symptoms**
+- The error `Magento\Framework\Validator\Exception: Invalid City. Please use A-Z, a-z, 0-9, -, ', spaces in` in logs
+- Not possible to place the order with ','
+- Usually reproducible in magento version `2.4.8` and higher 
+
+**Fix**
+
+The validation is a part of `\Magento\Quote\Model\CustomerManagement::validateAddresses`
+
+- create a plugin for `\Magento\Customer\Model\Validator\City::isValid` to add required changes and allow some digits in the city field 
+
+***
+
 > [!IMPORTANT]
 > **Still stuck?**
 > - Double-check API Type, credentials, SSL, public reachability, [configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration)
