@@ -1,5 +1,7 @@
 1. Make sure your website and environment follow [requirements](https://github.com/Qliro/Magento-2/wiki/Requirements).
 2. Install the module using the [instructions](https://github.com/Qliro/Magento-2/wiki/Install-via-composer)
+> [!WARNING]
+> **It is strongly recommended to ensure that any previously used payment methods are fully uninstalled and removed, rather than only being disabled from admin panel.**
 3. Follow module [configuration guide](https://github.com/Qliro/Magento-2/wiki/Module-Configuration):
 - **Enabled**: set to "Yes"
 - **API Type**: Sandbox (for testing) / Production
