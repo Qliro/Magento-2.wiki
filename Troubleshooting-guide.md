@@ -188,7 +188,7 @@ The validation is a part of `\Magento\Quote\Model\CustomerManagement::validateAd
 > **Still stuck?**
 > - Double-check API Type, credentials, SSL, public reachability, [configuration](https://github.com/Qliro/Magento-2/wiki/Module-Configuration)
 > - make sure you are using the latest module version. [Update the module](https://github.com/Qliro/Magento-2/wiki/Update-via-composer).
-> - [Collect](https://github.com/Qliro/Magento-2/wiki/Logs): Qliro logs (`qliroone*.log`), relevant `qliroone_log` rows, Magento/system/exception logs, and exact timestamps.
+> - [Collect](https://github.com/Qliro/Magento-2/wiki/Logs): Qliro logs (`qliroone*.log`), relevant `qliroone_log` rows from DB, Magento/system/exception logs, and exact timestamps.
 > - Reproduce on a staging or any test environment. **Prepare the list of exact steps to reproduce**.
 > - Prepare additional useful information: Magneto version, module version, necessary background info, etc.
 > - Share the bundle with your [support contact](https://github.com/Qliro/Magento-2/wiki/Contact-support).
