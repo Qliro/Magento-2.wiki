@@ -106,9 +106,6 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 > [!WARNING]
 > Don't forget to enable shipping method from Stores → Settings → Configuration → Sales → Delivery Methods → Qliro One Ingrid Shipping
 
-> [!NOTE]
-> If the integration is enabled and the cart contains **only virtual products**, Nshift integration is not sent to Qliro, so the customer will **not** be prompted to choose a freight option.
-
 ### Recurring Payments Settings
 
 - **Enabled** – Enable or disable recurring payments.
