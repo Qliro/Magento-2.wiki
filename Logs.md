@@ -77,6 +77,10 @@ Error-level log. Records issues, failed API calls, exceptions, and any abnormal 
 > [!NOTE]  
 > Both logs are plain text and append-only. They follow Magento’s logging level conventions and can be rotated by OS-level tools (e.g., logrotate).
 
+### Download logs
+Both log files can be downloaded here:
+Stores → Configuration → Sales → Payment Methods → Qliro One Checkout → Debugging → Download Logs
+
 ### Viewing logs
 Tail logs live (during testing):
 ```console
