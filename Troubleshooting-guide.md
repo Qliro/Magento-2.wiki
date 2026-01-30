@@ -182,6 +182,24 @@ The validation is a part of `\Magento\Quote\Model\CustomerManagement::validateAd
 
 - create a plugin for `\Magento\Customer\Model\Validator\City::isValid` to add required changes and allow some digits in the city field 
 
+## Qliro checkout is not loading on Hyva theme
+
+**Symptoms**
+On Qliro checkout page getting the error: 
+```
+No Checkout module installed.
+Either install Hyvä Checkout, the Luma Fallback Checkout, or another alternative checkout.
+```
+
+**Fix**
+- install [hyva based checkout](https://docs.hyva.io/hyva-checkout/faq/luma-checkout-faq.html)
+- go to admin panel `>` stores `>` configuration `>` hyva themes `>` theme fallback `>` general
+- Make sure that `Enabled` set to `Yes`
+- Make sure that `Theme full path` is set to Magento Luma inherited theme
+- Add `/checkout/qliro` to `Apply fallback to requests containing` config
+- Don't forget to save and flush cache
+
+
 ***
 
 > [!IMPORTANT]
