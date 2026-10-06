@@ -8,38 +8,60 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 > [!NOTE]
 > Qliro One Checkout replaces the standard Magento One Page Checkout for that website. They cannot be used together unless you enable "Show as payment method" 
 - **Title** – Store-specific name for Qliro One Checkout. Visible on the checkout page and in order management to represent the payment method.
-- **Debug Mode** – Website-specific flag to enable detailed logging for troubleshooting or development.  
-> [!WARNING]
-> Use only when necessary — debug mode produces extensive logs that can quickly fill storage.
-- **Eager Checkout Refreshes** – If enabled, skips the lock/unlock process and checkout refresh when updates occur in the IFRAME.  
+- **Debug Mode** – Website-specific flag for development: adds the XDebug session flag to callback URLs and debug output to the checkout pages.  
+> [!NOTE]
+> Logging does not depend on this setting. Every API call and callback is logged to the `qliroone_log` table and `var/log/qliroone.log` whatever Debug Mode says, with credentials and customer data masked. How long rows are kept is set by **Log Retention (days)** under Debugging.
+- **Eager Checkout Refresh** – If enabled, skips the lock/unlock process and checkout refresh when updates occur in the IFRAME.  
 > [!WARNING]
 > Enabling is **not recommended**.
 
 ### Merchant Configuration Settings (Website-Specific)
 
 - **API Type** – Choose between **Sandbox** and **Production**.
-- **Merchant API Key** – Merchant's API Key provided by onboardig Qliro 
-- **Merchant API Secret** – Merchant's API Secret (stored encrypted) provided by onboardig Qliro.
-- **Preset Shipping Address** – If **"Yes"**, uses a fictional shipping address based on the store postal code when creating an order.  
+- **Merchant API Key** – Merchant's API Key provided by Qliro during onboarding.
+- **Merchant API Secret** – Merchant's API Secret (stored encrypted) provided by Qliro during onboarding.
+- **Preset Shipping Address** – If **"Yes"**, shipping methods are rated against the store address until the customer's real shipping address is available, for carriers that return nothing without a complete address. The store address is replaced as soon as Qliro reports the customer's.  
   If **"No"**, the order is created without a shipping address.
 
 ### General Module Settings
 
+- **Country Selector** – Shows a country selector on the Qliro One checkout page, offering the countries allowed for the payment method.
 - **Geo IP** – Enables country detection using the server's GeoIP functionality.  
 > [!NOTE]
 > Default: Built-in PHP GeoIP extension. Custom GeoIP systems can be integrated.
 - **New Order Status** – The status assigned to newly placed Magento orders.
-- **Payment from Applicable Countries** – Standard Magento setting to restrict payment availability by country.
+- **Payment from Applicable Countries** / **Payment from Specific Countries** – Standard Magento settings to restrict payment availability by country.
 - **Trigger Capture When Shipment is Created** – Automatically captures payment when a shipment is created.
 - **Trigger Capture When Invoice is Created** – Automatically captures payment when an invoice is created.
 - **Allow Newsletter Signup** – Displays a newsletter signup checkbox in the Qliro One checkout IFRAME.
+- **Newsletter Signup checked by default** – Pre-checks that checkbox.
 - **Require Identity Verification** – If **"Yes"**, requires identity verification.  
 > [!NOTE]
 > This will be enforced automatically if the cart contains Virtual products (e.g., gift cards, vouchers, downloadable content).
 - **Minimum Customer Age** – Sets the minimum age required to shop on the site. Mandatory identity verification is enforced if this is set.
 - **Only use B2B checkout on companies** - Set to 'Yes' to enforce B2B checkout for users who have provided a company name in their billing address.
-- **Show as payment method** - If enabled show native magneto checkout with the possibility to select different payment options (not only Qliro). Qliro option stays available on checkout as well
+- **Show as payment method** – If **"Yes"**, the native Magento checkout is kept and Qliro is offered as one of its payment methods. If **"No"** (default), the Qliro One checkout page replaces the Magento checkout.
+- **Payment method display** – Used when **Show as payment method** is "Yes". Decides what happens once the customer picks Qliro:
+  - **Redirect to Qliro checkout page** (default) – the customer is sent to the standalone Qliro One checkout page.
+  - **Embedded iframe in checkout** – Qliro opens in the payment step and the customer never leaves the checkout. The native checkout owns the address, the email and the delivery method, so the customer block is locked in Qliro (phone number included) and only the delivery method already chosen is sent to Qliro.
+> [!NOTE]
+> In the embedded iframe mode the customer cannot correct their details inside Qliro, only in the checkout steps above it. If your customers need to edit them in Qliro, use the redirect mode.
+- **Hide the Magento shipping step** – Hides the native shipping step on the Qliro One checkout page, because the delivery is chosen inside the Qliro checkout. Default "Yes". Set to "No" only if a customization needs the native step visible.
 ---
+
+### API Timeouts (Store-Specific)
+
+Every call to Qliro carries a connect timeout and a request timeout, in seconds, 1 to 300. An empty or invalid value falls back to the default, never to "no timeout".
+
+| Setting | Default | Applies to |
+| --- | --- | --- |
+| **Connect Timeout, Somebody Waiting** | 5 | Checkout render, quote update, shipping change, the admin order screen |
+| **Request Timeout, Somebody Waiting** | 15 | The same calls, whole call |
+| **Connect Timeout, Nobody Waiting** | 5 | Capture, refund, cancel, status push, the pending page poll |
+| **Request Timeout, Nobody Waiting** | 60 | The same calls, whole call |
+
+> [!NOTE]
+> The request timeout covers the whole call, connecting included. A capture or refund that times out can safely be retried from Magento: the repeated request carries the same `RequestId`, and Qliro books it once.
 
 ### CSS Styling Input Fields (Store-Specific)
 > [!IMPORTANT]
@@ -56,13 +78,15 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 ### Merchant Specific Information
 
 - **Fee Merchant Reference** – Merchant reference for the Qliro One fee (if applicable).
+- **Use Magento Increment ID as a reference** – If **"Yes"**, the reserved Magento order increment ID is used as the Qliro One merchant reference instead of a randomly generated string.
 - **Terms URL** – Valid URL where the customer can find the merchant's terms and conditions. If not specified, will be defaulted to the website base URL. If it is not a proper URL, Qliro One won't be able to create orders.
-- **Integrity Policy URL** – Valid URL where the customer can find the merchant's integrity policy. If it is not omitted or a proper URL, Qliro One won't be able to create orders.
+- **Integrity Policy URL** – URL where the customer can find the merchant's integrity policy. Optional, but if it is set it must be a valid URL, otherwise Qliro One won't be able to create orders.
 ---
 
 ### Notification Callbacks
 
-- **XDebug Session Flag Name for Callback URLs** – Store-specific value for XDEBUG session flag (debugging only).
+- **XDebug Session Flag Name for Callback URLs** – Store-specific value for XDEBUG session flag (debugging only, used when Debug Mode is on).
+- **Callback Token Lifetime (days)** – How long a callback URL registered with Qliro stays valid, 1 to 1095 days, 1095 by default. Captures and refunds are confirmed through the URL registered when the order was created, so the lifetime must outlast the time between placing an order and its last capture or refund. An expired token means the capture or refund is never confirmed on the Magento order. Changing it affects orders created from then on.
 - **Redirect Callbacks** – If **"Yes"**, enables substitution of callback base URL for local debugging (via tunneling).
 - **URI Prefix for Callbacks** – Base URI for debugging Qliro One callback requests locally.
 > [!NOTE] 
@@ -112,7 +136,10 @@ As Qliro One Checkout is designed as a custom payment method, most of configurat
 - **Frequency Options** – Configure subscription frequencies available to customers at checkout.
 
 ### Debugging
-- **Download Logs** - the link to download qliro logs 
+- **Log Retention (days)** – Rows in the `qliroone_log` table older than this are deleted nightly by the `qliroone_prune_log` cron job, and on demand by `bin/magento qliroone:log:prune`. 0 keeps every row. Default scope only.
+> [!IMPORTANT]
+> A fresh install starts at 30 days. A store upgrading from a version before 1.7.30 keeps every row until a value is set, so set it after upgrading.
+- **Download Logs** – Module Logs downloads the Qliro logs, Module Configs downloads the module configuration with the API key and secret hidden.
 
 ## 2. Shipping methods configuration 
 
@@ -123,7 +150,7 @@ Additional configuration related to shipping (delivery) methods is located in St
 - **Enabled** - When enabled, appears as shipping method on checkout. Options: Yes / No
 - **Title** - The name that is used for this shipping method during checkout. The default value is "Qliro One Unifaun Shipping".
 - **Method Name** - A name that describes the method of calculation that is used to produce a shipping estimate. The method name appears next to the calculated estimated rate in the shopping cart. The default value is "Qliro One Unifaun Shipping".
-- **Price** - Shipping method price. This information will be fetched from nShift service and depends on the selected delivery method in nShift block. However, magneto architecture requires having the value in admin panel. The price from this config will be shown to the user before the user selects the delivery method in nShift block
+- **Price** - Shipping method price. This information will be fetched from nShift service and depends on the selected delivery method in nShift block. However, Magento architecture requires having the value in admin panel. The price from this config will be shown to the user before the user selects the delivery method in nShift block
 - **Calculate Handling Fee** - Determines how the handling fee is calculated, if included. Options: Fixed / Percent. For most of cases, "Fixed should be selected"
 - **Handling Fee** - Enter the amount to be charged for a handling fee, based on the method you have chosen to calculate the amount. 
 - **Displayed Error Message** -  message that appears if a customer chooses Flat Rate, but for some reason the method is not available.
@@ -135,7 +162,7 @@ Additional configuration related to shipping (delivery) methods is located in St
 - **Enabled** - When enabled, appears as shipping method on checkout. Options: Yes / No
 - **Title** - The name that is used for this shipping method during checkout. The default value is "Qliro One Ingrid Shipping".
 - **Method Name** - A name that describes the method of calculation that is used to produce a shipping estimate. The method name appears next to the calculated estimated rate in the shopping cart. The default value is "Qliro One Ingrid Shipping".
-- **Price** - Shipping method price. This information will be fetched from Ingrid service and depends on the selected delivery method in nShift block. However, magneto architecture requires having the value in admin panel. The price from this config will be shown to the user before the user selects the delivery method in nShift block
+- **Price** - Shipping method price. This information will be fetched from Ingrid service and depends on the selected delivery method in the Ingrid block. However, Magento architecture requires having the value in admin panel. The price from this config will be shown to the user before the user selects the delivery method in the Ingrid block
 - **Calculate Handling Fee** - Determines how the handling fee is calculated, if included. Options: Fixed / Percent. For most cases, "Fixed should be selected"
 - **Handling Fee** - Enter the amount to be charged for a handling fee, based on the method you have chosen to calculate the amount. 
 - **Displayed Error Message** -  message that appears if a customer chooses Flat Rate, but for some reason the method is not available.
