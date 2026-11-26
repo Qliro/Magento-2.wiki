@@ -24,6 +24,8 @@ The Qliro One Magento 2 module can be extended or integrated with other systems 
 
 ## Security
 How the module works with the security features of your store.
+* [Production checklist](https://github.com/Qliro/Magento-2/wiki/Production-checklist) - What to check in the Qliro settings and in Magento before a store goes live.
+* [Callbacks and firewalls](https://github.com/Qliro/Magento-2/wiki/Callbacks-and-firewalls) - What your firewall, WAF and CDN must let through so that Qliro can reach your store.
 * [Content Security Policy](https://github.com/Qliro/Magento-2/wiki/Content-Security-Policy) - The hosts the Qliro One checkout needs in your Content Security Policy.
 
 ## Troubleshooting

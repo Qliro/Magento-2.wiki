@@ -18,6 +18,8 @@
 * [Adding customizations](https://github.com/Qliro/Magento-2/wiki/Adding-customizations)
 
 ## Security
+* [Production checklist](https://github.com/Qliro/Magento-2/wiki/Production-checklist)
+* [Callbacks and firewalls](https://github.com/Qliro/Magento-2/wiki/Callbacks-and-firewalls)
 * [Content Security Policy](https://github.com/Qliro/Magento-2/wiki/Content-Security-Policy)
 
 ## Troubleshooting
