@@ -22,6 +22,10 @@ The Qliro One Magento 2 module can be extended or integrated with other systems 
 * [Logs](https://github.com/Qliro/Magento-2/wiki/Logs) - Details on what the module logs and where to find the log files.
 * [Adding customizations](https://github.com/Qliro/Magento-2/wiki/Adding-customizations) - Guidelines for safely extending or customizing the module’s functionality.
 
+## Security
+How the module works with the security features of your store.
+* [Content Security Policy](https://github.com/Qliro/Magento-2/wiki/Content-Security-Policy) - The hosts the Qliro One checkout needs in your Content Security Policy.
+
 ## Troubleshooting
 If you run into issues while using the module, this section will help you identify common problems and guide you toward solutions.
 * [Troubleshooting guide](https://github.com/Qliro/Magento-2/wiki/Troubleshooting-guide) - A sttep-by-step instructions to diagnose and resolve frequent issues

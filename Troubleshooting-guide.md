@@ -31,7 +31,7 @@ bin/magento setup:upgrade && bin/magento setup:di:compile && bin/magento cache:f
 1. Set **API Type** correctly (Sandbox/Production) and re-enter API key/secret.  
 2. Ensure the checkout page and all assets load over **HTTPS** only.  
 3. Review browser console & web server error logs.  
-4. If CSP is enforced, allow Qliro domains in your CSP.
+4. If CSP is enforced, allow the hosts listed in [Content Security Policy](https://github.com/Qliro/Magento-2/wiki/Content-Security-Policy).
 
 ## Capture did not happen automatically
 
